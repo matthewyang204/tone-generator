@@ -37,8 +37,8 @@
 						if (track.Right)
 							right += RightCalibration.GetCalibratedAmplitude(track, UseLoudnessInCalibration) * val;
 					}
-					buffer[i + offset] = left;
-					buffer[i + offset + 1] = right;
+					buffer[i + offset] = left * MasterVolume;
+					buffer[i + offset + 1] = right * MasterVolume;
 
 					++Sample;
 					if (Sample % ToneSamples == 0 && DutyCycle != 1)

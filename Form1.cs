@@ -28,8 +28,7 @@ namespace ToneGenerator
 			InitializeComponent();
 			waveOut = new WaveOut(Handle)
 			{
-				DesiredLatency = desiredLatency,
-				Volume = 1
+				DesiredLatency = desiredLatency
 			};
 			sineWaveProvider = new SineWaveProvider();
 			alternatingWaveProvider = new AlternatingWaveProvider((double)periodUpDown.Value / 1000);
@@ -161,7 +160,8 @@ namespace ToneGenerator
 
 		private void MasterVolumeSlider_VolumeChanged(object sender, EventArgs e)
 		{
-			waveOut.Volume = masterVolumeSlider.Volume;
+			sineWaveProvider.MasterVolume = masterVolumeSlider.Volume;
+			alternatingWaveProvider.MasterVolume = masterVolumeSlider.Volume;
 		}
 
 		private void MinMaxVolumeUpDown_ValueChanged(object sender, EventArgs e)

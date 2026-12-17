@@ -38,6 +38,10 @@ namespace ToneGenerator
 		/// </summary>
 		public bool IsPlaying { get; set; }
 		/// <summary>
+		/// Gets or sets the master output volume (0.0 to 1.0).
+		/// </summary>
+		public float MasterVolume { get; set; } = 1.0f;
+		/// <summary>
 		/// Gets or sets the calibration of the output sound.
 		/// </summary>
 		public Calibration LeftCalibration { get; set; } = new Calibration(new Dictionary<float, float> { { 1000, 0 } });
@@ -78,8 +82,8 @@ namespace ToneGenerator
 						left *= HannIn(Sample, RAMP_SAMPLES);
 						right *= HannIn(Sample, RAMP_SAMPLES);
 					}
-					buffer[i + offset] = left;
-					buffer[i + offset + 1] = right;
+					buffer[i + offset] = left * MasterVolume;
+					buffer[i + offset + 1] = right * MasterVolume;
 
 					++Sample;
 				}
@@ -109,8 +113,8 @@ namespace ToneGenerator
 						if (track.Right)
 							right += RightCalibration.GetCalibratedAmplitude(track, UseLoudnessInCalibration) * val;
 					}
-					buffer[i + offset] = left;
-					buffer[i + offset + 1] = right;
+					buffer[i + offset] = left * MasterVolume;
+					buffer[i + offset + 1] = right * MasterVolume;
 
 					++Sample;
 				}
